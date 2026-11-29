@@ -236,7 +236,7 @@ class _SavedScreenState extends State<SavedScreen>
                         'AI',
                         style: AppTextStyles.caption.copyWith(
                           color: AppColors.aiAccent,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ],

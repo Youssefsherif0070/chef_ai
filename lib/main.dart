@@ -40,8 +40,8 @@ class ChefAIApp extends StatelessWidget {
           return MaterialApp.router(
             debugShowCheckedModeBanner: false,
             title: 'ChefAI',
-            theme: AppTheme.lightTheme,
-            darkTheme: AppTheme.darkTheme,
+            theme: AppTheme.lightTheme(localeProvider.locale),
+            darkTheme: AppTheme.darkTheme(localeProvider.locale),
             themeMode: themeProvider.themeMode,
             locale: localeProvider.locale,
             supportedLocales: const [Locale('en'), Locale('ar')],

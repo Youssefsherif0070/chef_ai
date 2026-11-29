@@ -4,7 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:chef_ai/core/constants/app_colors.dart';
 import 'package:chef_ai/core/constants/app_text_style.dart';
 import 'package:chef_ai/core/localization/translation.dart';
+import 'package:chef_ai/core/utils/snack_bar.dart';
 import 'package:chef_ai/core/routing/app_router.dart';
+import 'package:chef_ai/core/theme/app_context.dart';
 import 'package:chef_ai/features/auth/widgets/auth_text_field.dart';
 import 'package:chef_ai/features/auth/widgets/labeled_field.dart';
 import 'package:chef_ai/features/auth/widgets/or_divider.dart';
@@ -37,13 +39,26 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _onLoginPressed() {
+    // NOTE: no backend auth yet. Credentials are validated locally only
+    // and never logged. Wire a real auth service before release.
     final email = _emailController.text.trim();
     final password = _passwordController.text.trim();
 
-    debugPrint('Email: $email');
-    debugPrint('Password: $password');
+    if (!_isValidEmail(email)) {
+      AppSnackbar.error(context, context.trNoWatch('enter_valid_email'));
+      return;
+    }
+    if (password.length < 6) {
+      AppSnackbar.error(context, context.trNoWatch('enter_password'));
+      return;
+    }
 
+    // Demo build: there is no backend yet, a valid form opens the app.
     context.go(AppRouter.main);
+  }
+
+  bool _isValidEmail(String value) {
+    return RegExp(r'^[\w.+-]+@[\w-]+\.[\w.-]+$').hasMatch(value);
   }
 
   void _onGuestPressed() {
@@ -55,7 +70,7 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _onForgotPasswordPressed() {
-    debugPrint('Forgot Password');
+    // No auth backend yet; nothing to reset against.
   }
 
   @override
@@ -191,7 +206,7 @@ class _LoginScreenState extends State<LoginScreen> {
         child: Text(
           context.tr('forgot_password'),
           style: AppTextStyles.bodySmall.copyWith(
-            color: AppColors.aiAccent,
+            color: context.colors.foodAccent,
             fontWeight: FontWeight.w600,
           ),
         ),

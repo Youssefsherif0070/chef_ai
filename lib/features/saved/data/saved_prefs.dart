@@ -65,10 +65,6 @@ class SavedPrefs {
     };
   }
 
-  // ============================================
-  // AI RECIPES (from Groq)
-  // ============================================
-
   Future<List<SavedAiRecipe>> getSavedAiRecipes() async {
     final prefs = await SharedPreferences.getInstance();
     final list = prefs.getStringList(_aiRecipesKey) ?? [];

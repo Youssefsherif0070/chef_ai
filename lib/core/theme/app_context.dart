@@ -37,10 +37,12 @@ class AppContextColors {
   Color get textDisabled =>
       _isDark ? AppColors.textDisabled : AppColors.lightTextDisabled;
 
-  // Accents (same in both themes)
-  Color get foodAccent => AppColors.foodAccent;
+  // Accents — paprika and honey read differently on charcoal vs cream,
+  // so each theme gets its own tuned value.
+  Color get foodAccent =>
+      _isDark ? AppColors.foodAccent : AppColors.foodAccentDeep;
+  Color get aiAccent => _isDark ? AppColors.aiAccent : AppColors.aiAccentDeep;
+  Color get success => _isDark ? AppColors.success : AppColors.successDeep;
   Color get warmAccent => AppColors.warmAccent;
-  Color get aiAccent => AppColors.aiAccent;
-  Color get success => AppColors.success;
   Color get error => AppColors.error;
 }

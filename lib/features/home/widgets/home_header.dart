@@ -32,7 +32,7 @@ class HomeHeader extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '${context.tr(_getGreetingKey())} 👋',
+                  context.tr(_getGreetingKey()),
                   style: AppTextStyles.bodySmall.copyWith(
                     color: context.colors.textSecondary,
                   ),

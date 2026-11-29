@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:chef_ai/core/constants/app_colors.dart';
 import 'package:chef_ai/core/constants/app_text_style.dart';
 import 'package:chef_ai/core/localization/translation.dart';
+import 'package:chef_ai/core/routing/app_router.dart';
+import 'package:chef_ai/core/utils/snack_bar.dart';
 import 'package:chef_ai/features/auth/widgets/auth_text_field.dart';
 import 'package:chef_ai/features/auth/widgets/labeled_field.dart';
 import 'package:chef_ai/features/onboarding/widgets/primary_button.dart';
@@ -47,11 +49,37 @@ class _SignUpScreenState extends State<SignUpScreen> {
   }
 
   void _onSignUpPressed() {
+    // NOTE: no backend auth yet. Fields are validated locally only and
+    // never logged. Wire a real auth service before release.
     final fullName = _fullNameController.text.trim();
     final email = _emailController.text.trim();
     final password = _passwordController.text.trim();
+    final confirmPassword = _confirmPasswordController.text.trim();
 
-    debugPrint('Name: $fullName, Email: $email, Password: $password');
+    if (fullName.length < 2) {
+      AppSnackbar.error(context, context.trNoWatch('enter_name'));
+      return;
+    }
+    if (!_isValidEmail(email)) {
+      AppSnackbar.error(context, context.trNoWatch('enter_valid_email'));
+      return;
+    }
+    if (password.length < 6) {
+      AppSnackbar.error(context, context.trNoWatch('enter_password'));
+      return;
+    }
+    if (password != confirmPassword) {
+      AppSnackbar.error(context, context.trNoWatch('passwords_dont_match'));
+      return;
+    }
+
+    // Demo build: accounts are not stored anywhere yet.
+    AppSnackbar.info(context, context.trNoWatch('demo_auth_note'));
+    context.go(AppRouter.main);
+  }
+
+  bool _isValidEmail(String value) {
+    return RegExp(r'^[\w.+-]+@[\w-]+\.[\w.-]+$').hasMatch(value);
   }
 
   void _onLoginPressed() {

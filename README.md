@@ -1,150 +1,119 @@
-🍳 ChefAI — Your AI Cooking Companion
+# 🍳 ChefAI — AI Cooking Companion
 
-A smart Flutter mobile application that combines global recipe discovery with AI-powered recipe generation. Cook smarter with personalized suggestions from your available ingredients.
+A Flutter app that pairs global recipe browsing with an AI chef. Browse dishes from 26 cuisines, ask for a recipe made from the ingredients you already have, and keep the ones you like — in English or Egyptian Arabic, light or dark.
 
-![Flutter](https://img.shields.io/badge/Flutter-3.x-blue.svg)
-![Dart](https://img.shields.io/badge/Dart-3.x-blue.svg)
-![License](https://img.shields.io/badge/license-MIT-green.svg)
+<p align="center">
+  <img src="screenshots/home.png" width="200" alt="Home screen" />
+  <img src="screenshots/explore.png" width="200" alt="Explore cuisines" />
+  <img src="screenshots/ai_kitchen1.png" width="200" alt="AI Kitchen" />
+  <img src="screenshots/recipe_1.png" width="200" alt="Recipe details" />
+  <img src="screenshots/saved_1.png" width="200" alt="Saved recipes" />
+  <img src="screenshots/light_mode.png" width="200" alt="Light theme" />
+</p>
 
 ## ✨ Features
 
-- 🤖 **AI Kitchen** — Chat with AI or add ingredients to get personalized recipes
-- 🌍 **Global Recipes** — Explore 26 international cuisines
-- 📊 **Nutrition Info** — Complete nutritional analysis for every recipe
-- 💾 **Save Favorites** — Store your favorite recipes locally
-- 🌐 **Bilingual** — Full English + Egyptian Arabic support with RTL
-- 🎨 **Dark/Light Mode** — Beautiful themes for any preference
+- **AI Kitchen** — chat with the AI chef, or give it a list of ingredients and get a full recipe back in the language you picked.
+- **Global recipes** — 26 cuisines from TheMealDB, with ingredients, measures and step-by-step instructions.
+- **Saved recipes** — explored and AI-generated recipes kept on the device.
+- **Bilingual** — English and Egyptian Arabic with full RTL layout.
+- **Light and dark themes**, remembered between launches.
 
-📱 Screenshots
+## 🛠 Tech stack
 
-<p align="center">
-  <img src="screenshots/home.png" width="200" />
-  <img src="screenshots/explore.png" width="200" />
-  <img src="screenshots/ai_kitchen1.png" width="200" />
-  <img src="screenshots/ai_kitchen2.png" width="200" />
-  <img src="screenshots/saved_1.png" width="200" />
-  <img src="screenshots/saved_2.png" width="200" />
-  <img src="screenshots/profile.png" width="200" />
-   <img src="screenshots/ai_arabic.png" width="200" />
-  <img src="screenshots/light_mode.png" width="200" />
-  <img src="screenshots/recipe_1.png" width="200" />
-    <img src="screenshots/recipe_2.png" width="200" />
-</p>
+| Area | Choice |
+| --- | --- |
+| Framework | Flutter (Dart 3) |
+| State management | Provider |
+| Navigation | go_router |
+| AI | Groq API — Llama 3.3 70B |
+| Recipes | TheMealDB (free tier) |
+| Local storage | shared_preferences |
+| Architecture | Feature-first: `core/` shared code, one folder per feature |
 
-🛠️ Tech Stack
+## 🚀 Getting started
 
-- **Framework:** Flutter (Dart)
-- **State Management:** Provider
-- **Navigation:** GoRouter
-- **AI:** Groq API (Llama 3.3 70B)
-- **Recipes API:** TheMealDB
-- **Local Storage:** SharedPreferences
-- **Architecture:** Feature-based Clean Architecture
+**Prerequisites:** Flutter SDK 3.x, Dart 3.x, Android Studio or VS Code, a device or emulator.
 
-## 🚀 Getting Started
+```bash
+# 1. Clone
+git clone https://github.com/Youssefsherif0070/chef_ai.git
+cd chef_ai
 
-### Prerequisites
+# 2. Create your .env file in the project root
+#    GROQ_API_KEY=your_groq_api_key_here
 
-- Flutter SDK (3.0.0 or later)
-- Dart SDK (3.0.0 or later)
-- Android Studio / VS Code
-- A physical device or emulator
+# 3. Install packages and run
+flutter pub get
+flutter run
+```
 
-### Installation
+Get a free Groq key at [console.groq.com/keys](https://console.groq.com/keys).
 
-1. **Clone the repository**
-   \`\`\`bash
-   git clone https://github.com/YOUR_USERNAME/chef_ai.git
-   cd chef_ai
-   \`\`\`
+> `.env` is declared as an asset in `pubspec.yaml`, so the build stops with a missing-asset error if the file is not there. Create it before `flutter pub get`.
 
-2. **Install dependencies**
-   \`\`\`bash
-   flutter pub get
-   \`\`\`
+## 🔐 API key notes
 
-3. **Set up environment variables**
+- `.env` is git-ignored; only `.env.example` is committed.
+- If a key ever leaks, rotate it in the Groq console — removing it from a commit is not enough.
+- Anything bundled into a release APK can be extracted, including a key in an asset file. For a production release, put the key behind a small proxy (for example a Cloudflare Worker) instead of shipping it inside the app. This repository is a portfolio build, not a production deployment.
 
-   Create a `.env` file in the root directory:
-   \`\`\`env
-   GROQ_API_KEY=your_groq_api_key_here
-   \`\`\`
+## 📂 Project structure
 
-   Get your free Groq API key from: [Groq Console](https://console.groq.com/keys)
-
-4. **Run the app**
-   \`\`\`bash
-   flutter run
-   \`\`\`
-
-## 📂 Project Structure
-
-\`\`\`
+```
 lib/
 ├── core/
-│ ├── constants/ # Colors, text styles
-│ ├── localization/ # EN + AR translations
-│ ├── network/ # API client
-│ ├── routing/ # GoRouter setup
-│ ├── theme/ # Dark/Light themes
-│ ├── utils/ # Helpers
-│ └── widgets/ # Reusable widgets
-│
-└── features/
-├── splash/
-├── onboarding/
-├── auth/
-├── home/
-├── explore/
-├── ai_kitchen/
-├── saved/
-└── profile/
-\`\`\`
+│   ├── constants/      colors, text styles
+│   ├── localization/   English + Arabic strings
+│   ├── network/        API client, endpoints, exceptions
+│   ├── routing/        go_router setup
+│   ├── theme/          light and dark themes
+│   ├── utils/          helpers, snackbars
+│   └── widgets/        shared widgets
+├── features/
+│   ├── splash/
+│   ├── onboarding/
+│   ├── auth/
+│   ├── home/
+│   ├── explore/
+│   ├── ai_kitchen/
+│   ├── saved/
+│   ├── recipe_details/
+│   └── profile/
+└── main.dart
+```
 
-## 🎨 Design System
+## 🧪 Tests
 
-- **Primary:** #FF8A3D (Orange - Food accent)
-- **Secondary:** #22D3EE (Cyan - AI accent)
-- **Background:** #0F1115 (Dark)
-- **Font:** Inter (Google Fonts)
+```bash
+flutter analyze
+flutter test
+```
 
-## 🤖 AI Integration
+## ⚠️ What is real and what is demo
 
-ChefAI uses **Groq API** with the **Llama 3.3 70B** model for:
+- Sign-in and sign-up are local demo screens: they validate the form, then open the app. No account is created and nothing is sent to a server.
+- Recipe data (ingredients, measures, steps) comes from TheMealDB. Nothing on a recipe card is invented.
+- Nutrition numbers in AI-generated recipes are model estimates, not lab values.
+- The Android release build has not been signed with a personal keystore or tested on a physical device yet.
 
-- Recipe generation from ingredients
-- Cooking advice and Q&A
-- Nutritional information
-- Multi-language support
+## 🗺 Roadmap
 
-## 🌍 Localization
-
-Currently supports:
-
-- 🇬🇧 English
-- 🇪🇬 Egyptian Arabic (with full RTL support)
-
-## 📈 Roadmap
-
-- [ ] Firebase Authentication
-- [ ] Search functionality
-- [ ] Meal planning feature
-- [ ] Shopping list auto-generation
-- [ ] Push notifications
-- [ ] Social sharing
-- [ ] Offline mode
-
-## 🎓 About This Project
-
-This project was developed as part of my graduation project at **National Telecommunication Institute (NTI)** — Mobile App Development track.
+- [ ] Real authentication (Firebase Auth) so saved recipes follow the account
+- [ ] Search across recipes and cuisines
+- [ ] Meal planning and a generated shopping list
+- [ ] Push notifications and offline caching
+- [ ] Signed Android release + Google Play listing
 
 ## 👨‍💻 Author
 
-**[Youssef Sherif]**
+**Youssef Sherif** — Flutter developer, Tanta, Egypt
 
-- LinkedIn: [Youssef Sherif](https://www.linkedin.com/in/youssef-sherif007/)
 - GitHub: [@Youssefsherif0070](https://github.com/Youssefsherif0070)
+- LinkedIn: [Youssef Sherif](https://www.linkedin.com/in/youssef-sherif007/)
+
+This project was the final project of the NTI Flutter mobile development training program.
 
 ---
 
-⭐ If you like this project, give it a star!
+⭐ If you like the project, give it a star.

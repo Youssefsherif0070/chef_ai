@@ -20,9 +20,6 @@ class SavedProvider extends ChangeNotifier {
 
   bool isSaved(String mealId) => _savedIds.contains(mealId);
 
-  // ============================================
-  // AI RECIPES STATE
-  // ============================================
   List<SavedAiRecipe> _savedAiRecipes = [];
   List<SavedAiRecipe> get savedAiRecipes => _savedAiRecipes;
 
@@ -61,9 +58,6 @@ class SavedProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // ============================================
-  // AI RECIPES ACTIONS
-  // ============================================
   Future<void> saveAiRecipe({
     required String content,
     required String userQuery,

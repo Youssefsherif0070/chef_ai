@@ -12,6 +12,7 @@ import 'package:chef_ai/features/home/provider/home_provider.dart';
 import 'package:chef_ai/features/home/widgets/category_chips.dart';
 import 'package:chef_ai/features/home/widgets/featured_meal_card.dart';
 import 'package:chef_ai/features/home/widgets/home_header.dart';
+import 'package:chef_ai/features/home/widgets/meal_search_delegate.dart';
 import 'package:chef_ai/features/home/widgets/search_bar.dart';
 import 'package:chef_ai/features/home/widgets/trending_section.dart';
 
@@ -125,7 +126,12 @@ class _HomeScreenState extends State<HomeScreen> {
             const SizedBox(height: 8),
             const HomeHeader(),
             const SizedBox(height: 16),
-            HomeSearchBar(onTap: () {}),
+            HomeSearchBar(
+              onTap: () => showSearch<void>(
+                context: context,
+                delegate: MealSearchDelegate(hint: context.tr('search_hint')),
+              ),
+            ),
             const SizedBox(height: 20),
             CategoryChips(
               categories: provider.categories,

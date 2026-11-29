@@ -149,7 +149,8 @@ class ProfileScreen extends StatelessWidget {
   }
 
   Widget _buildStats(BuildContext context) {
-    final savedCount = context.watch<SavedProvider>().savedMeals.length;
+    final saved = context.watch<SavedProvider>();
+    final savedCount = saved.savedMeals.length;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
       padding: const EdgeInsets.all(16),
@@ -168,9 +169,12 @@ class ProfileScreen extends StatelessWidget {
             AppColors.foodAccent,
           ),
           _divider(context),
-          _statItem(context, '0', context.tr('ai_kitchen'), AppColors.aiAccent),
-          _divider(context),
-          _statItem(context, '0', 'Cooked', AppColors.warmAccent),
+          _statItem(
+            context,
+            saved.aiRecipesCount.toString(),
+            context.tr('ai_generated'),
+            AppColors.aiAccent,
+          ),
         ],
       ),
     );

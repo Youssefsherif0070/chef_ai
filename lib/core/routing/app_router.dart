@@ -1,7 +1,7 @@
 import 'package:chef_ai/features/auth/screens/log_in_screen.dart';
 import 'package:chef_ai/features/explore/models/country_model.dart';
 import 'package:chef_ai/features/explore/screens/country_recipe_screen.dart';
-import 'package:chef_ai/features/recipe_details/screens/recipe_deatiles_screen.dart';
+import 'package:chef_ai/features/recipe_details/screens/recipe_details_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:chef_ai/core/widgets/main_navigation_screen.dart';
 import 'package:chef_ai/features/auth/screens/sign_up_screen.dart';

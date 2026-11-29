@@ -1,0 +1,12 @@
+# Copy this file to android/key.properties (already gitignored) and fill in
+# the values after generating an upload keystore, e.g.:
+#
+#   keytool -genkey -v -keystore upload-keystore.jks -storetype JKS \
+#     -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+#
+# Back up the .jks file and these passwords somewhere safe. If you lose the
+# upload key after publishing, you can never update the app again.
+storePassword=
+keyPassword=
+keyAlias=upload
+storeFile=

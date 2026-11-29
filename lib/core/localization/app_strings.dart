@@ -43,6 +43,8 @@ class AppStrings {
       'full_name': 'Full Name',
       'confirm_password': 'Confirm Password',
       'forgot_password': 'Forgot Password?',
+      'fill_all_fields': 'Please fill in all fields',
+      'passwords_no_match': 'Passwords do not match',
       'login': 'Login',
       'or': 'or',
       'no_account': "Don't have an account? ",
@@ -51,6 +53,13 @@ class AppStrings {
       'email_hint': 'yourname@domain.com',
       'name_hint': 'Enter your full name',
       'password_hint': '••••••••',
+
+      // ---- Form validation (demo auth) ----
+      'enter_name': 'Enter your full name.',
+      'enter_valid_email': 'Enter a valid email address.',
+      'enter_password': 'Password must be at least 6 characters.',
+      'passwords_dont_match': 'Passwords do not match.',
+      'demo_auth_note': 'Demo build: no account is created, you go straight into the app.',
 
       // ---- Home ----
       'good_morning': 'Good Morning',
@@ -76,6 +85,8 @@ class AppStrings {
       // ---- Recipe Details ----
       'ingredients': 'Ingredients',
       'instructions': 'Instructions',
+      'cuisine': 'Cuisine',
+      'category': 'Category',
       'prep': 'Prep',
       'cook': 'Cook',
       'servings': 'Servings',
@@ -87,7 +98,7 @@ class AppStrings {
       'ai_subtitle': 'Your smart cooking assistant',
       'whats_in_kitchen': "What's in your kitchen?",
       'ai_empty_hint':
-          "Add your ingredients and I'll create\na delicious recipe for you ✨",
+          "Add your ingredients and I'll create\na delicious recipe for you",
       'try_these': 'Try these',
       'add_ingredient': 'Add ingredient...',
       'add_ingredient_hint': 'Add ingredient...',
@@ -179,6 +190,8 @@ class AppStrings {
       'full_name': 'اسمك بالكامل',
       'confirm_password': 'أكد كلمة السر',
       'forgot_password': 'نسيت كلمة السر؟',
+      'fill_all_fields': 'من فضلك كمّل كل البيانات',
+      'passwords_no_match': 'كلمتا السر مش متطابقتين',
       'login': 'دخول',
       'or': 'أو',
       'no_account': 'معندكش حساب؟ ',
@@ -187,6 +200,13 @@ class AppStrings {
       'email_hint': 'yourname@domain.com',
       'name_hint': 'اكتب اسمك بالكامل',
       'password_hint': '••••••••',
+
+      // ---- Form validation (demo auth) ----
+      'enter_name': 'اكتب اسمك بالكامل.',
+      'enter_valid_email': 'اكتب إيميل صحيح.',
+      'enter_password': 'كلمة السر لازم تكون 6 حروف على الأقل.',
+      'passwords_dont_match': 'كلمتين السر مش زي بعض.',
+      'demo_auth_note': 'نسخة تجريبية: مفيش حساب بيتعمل، هتدخل التطبيق على طول.',
 
       // ---- Home ----
       'good_morning': 'صباح الفل',
@@ -212,6 +232,8 @@ class AppStrings {
       // ---- Recipe Details ----
       'ingredients': 'المكونات',
       'instructions': 'طريقة التحضير',
+      'cuisine': 'المطبخ',
+      'category': 'النوع',
       'prep': 'التحضير',
       'cook': 'الطبخ',
       'servings': 'الأشخاص',
@@ -222,7 +244,7 @@ class AppStrings {
       'ai_kitchen': 'مطبخ الذكاء',
       'ai_subtitle': 'مساعدك الذكي في المطبخ',
       'whats_in_kitchen': 'إيه اللي عندك في المطبخ؟',
-      'ai_empty_hint': 'اكتب المكونات اللي عندك وأنا هعملك\nوصفة تحفة ✨',
+      'ai_empty_hint': 'اكتب المكونات اللي عندك وأنا هعملك\nوصفة تحفة',
       'try_these': 'جرب دول',
       'add_ingredient': 'ضيف مكون...',
       'add_ingredient_hint': 'ضيف مكون...',

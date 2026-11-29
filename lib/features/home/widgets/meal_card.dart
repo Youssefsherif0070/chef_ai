@@ -158,37 +158,29 @@ class MealCard extends StatelessWidget {
                 ),
               ],
             ),
-          const SizedBox(height: 4),
-          Row(
-            children: [
-              Icon(
-                Icons.star_rounded,
-                size: 14,
-                color: context.colors.warmAccent,
-              ),
-              const SizedBox(width: 2),
-              Text(
-                '4.8',
-                style: AppTextStyles.caption.copyWith(
-                  color: context.colors.textPrimary,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(width: 8),
-              Icon(
-                Icons.access_time_rounded,
-                size: 12,
-                color: context.colors.textSecondary,
-              ),
-              const SizedBox(width: 2),
-              Text(
-                '25 min',
-                style: AppTextStyles.caption.copyWith(
+          if (meal.category != null) ...[
+            const SizedBox(height: 4),
+            Row(
+              children: [
+                Icon(
+                  Icons.restaurant_menu_rounded,
+                  size: 12,
                   color: context.colors.textSecondary,
                 ),
-              ),
-            ],
-          ),
+                const SizedBox(width: 4),
+                Expanded(
+                  child: Text(
+                    meal.category!,
+                    style: AppTextStyles.caption.copyWith(
+                      color: context.colors.textSecondary,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ),
+          ],
         ],
       ),
     );

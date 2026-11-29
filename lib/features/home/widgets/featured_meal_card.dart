@@ -104,9 +104,8 @@ class FeaturedMealCard extends StatelessWidget {
           context.tr('featured'),
           style: const TextStyle(
             color: Colors.white,
-            fontSize: 10,
-            fontWeight: FontWeight.bold,
-            letterSpacing: 1,
+            fontSize: 11,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ),
@@ -164,7 +163,6 @@ class FeaturedMealCard extends StatelessWidget {
             meal.name,
             style: AppTextStyles.headingMedium.copyWith(
               color: Colors.white,
-              fontWeight: FontWeight.bold,
             ),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
@@ -186,16 +184,11 @@ class FeaturedMealCard extends StatelessWidget {
           ),
           const SizedBox(width: 10),
         ],
-        _buildInfoChip(
-          icon: Icons.star_rounded,
-          label: '4.8',
-          iconColor: AppColors.warmAccent,
-        ),
-        const SizedBox(width: 10),
-        _buildInfoChip(
-          icon: Icons.access_time_rounded,
-          label: '30 min',
-        ),
+        if (meal.category != null)
+          _buildInfoChip(
+            icon: Icons.restaurant_menu_rounded,
+            label: meal.category!,
+          ),
       ],
     );
   }

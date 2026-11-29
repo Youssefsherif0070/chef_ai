@@ -20,23 +20,10 @@ class PrimaryButton extends StatelessWidget {
       width: double.infinity,
       height: 50,
       child: DecoratedBox(
+        // Solid paprika, no gradient or colored glow (unslop color pass).
         decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            colors: [
-              AppColors.foodAccent,
-              AppColors.foodAccent,
-            ],
-            begin: Alignment.centerLeft,
-            end: Alignment.centerRight,
-          ),
+          color: AppColors.foodAccent,
           borderRadius: BorderRadius.circular(16),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.foodAccent.withValues(alpha: 0.3),
-              blurRadius: 20,
-              offset: const Offset(0, 8),
-            ),
-          ],
         ),
         child: ElevatedButton(
           onPressed: onPressed,

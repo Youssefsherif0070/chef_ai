@@ -220,7 +220,7 @@ class _RecipeDetailsScreenState extends State<RecipeDetailsScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          _buildInfoRow(context),
+          _buildInfoRow(context, meal),
           const SizedBox(height: 28),
           if (meal.ingredients.isNotEmpty) ...[
             Text(
@@ -266,7 +266,7 @@ class _RecipeDetailsScreenState extends State<RecipeDetailsScreen> {
     );
   }
 
-  Widget _buildInfoRow(BuildContext context) {
+  Widget _buildInfoRow(BuildContext context, Meal meal) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -278,27 +278,15 @@ class _RecipeDetailsScreenState extends State<RecipeDetailsScreen> {
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
           _buildInfoItem(
-            Icons.access_time_rounded,
-            '30 min',
-            context.tr('prep'),
+            Icons.restaurant_menu_rounded,
+            '${meal.ingredients.length}',
+            context.tr('ingredients'),
           ),
           _buildDivider(),
           _buildInfoItem(
-            Icons.local_fire_department_rounded,
-            '25 min',
-            context.tr('cook'),
-          ),
-          _buildDivider(),
-          _buildInfoItem(
-            Icons.people_alt_rounded,
-            '4',
-            context.tr('servings'),
-          ),
-          _buildDivider(),
-          _buildInfoItem(
-            Icons.bar_chart_rounded,
-            'Medium',
-            context.tr('level'),
+            Icons.format_list_numbered_rounded,
+            '${meal.instructionSteps.length}',
+            context.tr('instructions'),
           ),
         ],
       ),
@@ -406,7 +394,7 @@ class _RecipeDetailsScreenState extends State<RecipeDetailsScreen> {
                   '${index + 1}',
                   style: const TextStyle(
                     color: Colors.white,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                     fontSize: 13,
                   ),
                 ),
