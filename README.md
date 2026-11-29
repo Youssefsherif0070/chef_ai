@@ -3,19 +3,19 @@
 A Flutter app that pairs global recipe browsing with an AI chef. Browse dishes from 26 cuisines, ask for a recipe made from the ingredients you already have, and keep the ones you like, in English or Egyptian Arabic, light or dark.
 
 <p align="center">
-  <img src="screenshots/home.png" width="200" alt="Home screen" />
-  <img src="screenshots/explore.png" width="200" alt="Explore cuisines" />
-  <img src="screenshots/ai_kitchen1.png" width="200" alt="AI Kitchen" />
-  <img src="screenshots/recipe_1.png" width="200" alt="Recipe details" />
-  <img src="screenshots/saved_1.png" width="200" alt="Saved recipes" />
-  <img src="screenshots/light_mode.png" width="200" alt="Light theme" />
+  <img src="screenshots/home.jpeg" width="200" alt="Home screen" />
+  <img src="screenshots/explore.jpeg" width="200" alt="Explore cuisines" />
+  <img src="screenshots/ai_kitchen1.jpeg" width="200" alt="AI Kitchen" />
+  <img src="screenshots/recipe_1.jpeg" width="200" alt="Recipe details" />
+  <img src="screenshots/saved_1.jpeg" width="200" alt="Saved recipes" />
+  <img src="screenshots/light_mode.jpeg" width="200" alt="Light theme" />
 </p>
 
 ## 🎨 Design
 
-![Dark theme overview](screenshots/overview_dark.jpg)
+![Dark theme overview](screenshots/overview_dark.jpeg)
 
-![Light theme overview](screenshots/overview_light.jpg)
+![Light theme overview](screenshots/overview_light.jpeg)
 
 ## ✨ Features
 
