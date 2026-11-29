@@ -8,9 +8,7 @@ class GroqService {
   static const String _baseUrl =
       'https://api.groq.com/openai/v1/chat/completions';
 
-  // 🚀 Best model for chat — fast & accurate
-  static const String _model = 'llama-3.3-70b-versatile';
-
+  static const String _model = 'openai/gpt-oss-120b';
   static const int _maxRetries = 3;
   static const Duration _retryDelay = Duration(seconds: 2);
 
@@ -41,7 +39,6 @@ class GroqService {
   }) async {
     final systemPrompt = _buildChatSystemPrompt(language);
 
-    // Convert internal format to OpenAI format
     final messages = <Map<String, String>>[
       {'role': 'system', 'content': systemPrompt},
     ];
@@ -78,7 +75,7 @@ class GroqService {
             'model': _model,
             'messages': messages,
             'temperature': 0.7,
-            'max_tokens': 4096, // 👈 Increased for detailed responses
+            'max_tokens': 4096,
             'top_p': 0.95,
           }),
         );
@@ -116,7 +113,7 @@ class GroqService {
   }
 
   // ============================================
-  // RECIPE SYSTEM PROMPT (DETAILED)
+  // RECIPE SYSTEM PROMPT
   // ============================================
 
   String _buildRecipeSystemPrompt(String language) {
@@ -332,7 +329,7 @@ Write 3-4 benefits:
   }
 
 // ============================================
-// CHAT SYSTEM PROMPT (WITH NUTRITION)
+// CHAT SYSTEM PROMPT
 // ============================================
   String _buildChatSystemPrompt(String language) {
     if (language == 'ar') {

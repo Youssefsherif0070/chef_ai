@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 
 import 'package:chef_ai/features/ai_kitchen/models/chat_message.dart';
 
-/// AI Kitchen has 2 modes
 enum AiMode {
   ingredients, // User adds ingredients → generates recipe
   chat, // Free conversation with context

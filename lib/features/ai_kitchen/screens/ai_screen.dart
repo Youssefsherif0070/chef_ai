@@ -248,7 +248,7 @@ class _AiKitchenScreenState extends State<AiKitchenScreen> {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
-          color: isActive ? AppColors.aiAccent : Colors.transparent,
+          color: isActive ? context.colors.aiAccent : Colors.transparent,
           borderRadius: BorderRadius.circular(10),
         ),
         child: Row(
@@ -653,22 +653,8 @@ class _AiKitchenScreenState extends State<AiKitchenScreen> {
               width: 48,
               height: 48,
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: canSend
-                      ? [
-                          AppColors.aiAccent,
-                          AppColors.aiAccent.withValues(alpha: 0.7),
-                        ]
-                      : [context.colors.border, context.colors.border],
-                ),
+                color: canSend ? AppColors.aiAccent : context.colors.border,
                 shape: BoxShape.circle,
-                boxShadow: [
-                  if (canSend)
-                    BoxShadow(
-                      color: AppColors.aiAccent.withValues(alpha: 0.5),
-                      blurRadius: 12,
-                    ),
-                ],
               ),
               child: Icon(
                 provider.mode == AiMode.ingredients
